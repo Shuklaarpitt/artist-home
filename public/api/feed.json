@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "title": "The Silent Weaver",
+      "mediaType": "story",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1455390582262-044cdead27d8?auto=format&fit=crop&w=900&q=80",
+      "creator": "A. Hawthorne",
+      "creatorId": 101,
+      "colSpan": "md:col-span-2 lg:col-span-2",
+      "rowSpan": "md:row-span-2 lg:row-span-2"
+    },
+    {
+      "id": 2,
+      "title": "Ceramic Geometry",
+      "mediaType": "art",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=700&q=80",
+      "creator": "M. Torres",
+      "creatorId": 102,
+      "colSpan": "md:col-span-1 lg:col-span-1",
+      "rowSpan": "md:row-span-1 lg:row-span-1"
+    },
+    {
+      "id": 3,
+      "title": "Sonic Architecture",
+      "mediaType": "podcast",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=80",
+      "creator": "Echo Freqs",
+      "creatorId": 103,
+      "colSpan": "md:col-span-1 lg:col-span-1",
+      "rowSpan": "md:row-span-1 lg:row-span-2"
+    },
+    {
+      "id": 4,
+      "title": "Neon Reflections",
+      "mediaType": "art",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=900&q=80",
+      "creator": "Kyoto Lights",
+      "creatorId": 104,
+      "colSpan": "md:col-span-2 lg:col-span-2",
+      "rowSpan": "md:row-span-1 lg:row-span-1"
+    },
+    {
+      "id": 5,
+      "title": "The Lost Frequencies",
+      "mediaType": "podcast",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1559523182-a284c3fb7cff?auto=format&fit=crop&w=700&q=80",
+      "creator": "Audio Lab",
+      "creatorId": 105,
+      "colSpan": "md:col-span-1 lg:col-span-1",
+      "rowSpan": "md:row-span-2 lg:row-span-2"
+    },
+    {
+      "id": 6,
+      "title": "The Artisanal Pulse",
+      "mediaType": "story",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1513569771920-c9e1d31714af?auto=format&fit=crop&w=900&q=80",
+      "creator": "J. K. Rowe",
+      "creatorId": 106,
+      "colSpan": "md:col-span-2 lg:col-span-2",
+      "rowSpan": "md:row-span-1 lg:row-span-1"
+    },
+    {
+      "id": 7,
+      "title": "Violet Hour Sketches",
+      "mediaType": "art",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=700&q=80",
+      "creator": "Luna Park",
+      "creatorId": 107,
+      "colSpan": "md:col-span-1 lg:col-span-1",
+      "rowSpan": "md:row-span-1 lg:row-span-1"
+    },
+    {
+      "id": 8,
+      "title": "Midnight Ink & Echoes",
+      "mediaType": "story",
+      "thumbnailUrl": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=80",
+      "creator": "S. Meridian",
+      "creatorId": 108,
+      "colSpan": "md:col-span-1 lg:col-span-1",
+      "rowSpan": "md:row-span-1 lg:row-span-1"
+    }
+  ]
+}

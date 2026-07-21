@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "creator": {
+      "name": "A. Hawthorne",
+      "handle": "@hawthorne",
+      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+    },
+    "stats": {
+      "totalViews": 48200,
+      "totalRevenue": 3240.5,
+      "followers": 1840,
+      "publishedWorks": 12
+    },
+    "recentAnalytics": [
+      { "label": "Mon", "views": 420, "revenue": 28 },
+      { "label": "Tue", "views": 680, "revenue": 45 },
+      { "label": "Wed", "views": 510, "revenue": 32 },
+      { "label": "Thu", "views": 890, "revenue": 61 },
+      { "label": "Fri", "views": 1200, "revenue": 88 },
+      { "label": "Sat", "views": 1450, "revenue": 102 },
+      { "label": "Sun", "views": 980, "revenue": 74 }
+    ],
+    "topWorks": [
+      { "id": 1, "title": "The Silent Weaver", "mediaType": "story", "views": 12400, "revenue": 890 },
+      { "id": 6, "title": "The Artisanal Pulse", "mediaType": "story", "views": 8200, "revenue": 620 },
+      { "id": 8, "title": "Midnight Ink & Echoes", "mediaType": "story", "views": 5100, "revenue": 340 }
+    ]
+  }
+}

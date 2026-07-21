@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Force Tailwind v4 to obey the class="dark" toggle instead of the Operating System */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --- CUSTOM INTEGRATED SCROLLBAR --- */
+
+/* 1. Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent; /* Tailwind slate-300 */
+}
+
+.dark * {
+  scrollbar-color: #334155 transparent; /* Tailwind slate-700 */
+}
+
+/* 2. WebKit Support (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+/* The track (background) */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* The thumb (the part you drag) - Light Mode */
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1; /* slate-300 */
+  border-radius: 9999px;
+  /* The border creates a "padding" effect around the thumb so it floats */
+  border: 3px solid #f8fafc; /* Matches your slate-50 background */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8; /* slate-400 */
+}
+
+/* The thumb - Dark Mode */
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #334155; /* slate-700 */
+  border: 3px solid #0f172a; /* Matches your slate-900 background */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: #475569; /* slate-600 */
+}
+
+/* --- UTILITIES --- */
+/* Strictly hide scrollbars for horizontal carousels while keeping functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

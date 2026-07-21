@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "data": {
+    "platformStats": {
+      "totalCreators": 2840,
+      "totalWorks": 12600,
+      "pendingModeration": 14,
+      "monthlyRevenue": 89420
+    },
+    "moderationQueue": [
+      {
+        "id": 901,
+        "title": "Untitled Canvas #7",
+        "mediaType": "art",
+        "creator": "Nova Sketches",
+        "submittedAt": "2026-07-11T10:22:00Z",
+        "flagReason": "Copyright review"
+      },
+      {
+        "id": 902,
+        "title": "Ep. 42 — Signal Drift",
+        "mediaType": "podcast",
+        "creator": "Freq Collective",
+        "submittedAt": "2026-07-11T09:05:00Z",
+        "flagReason": "Explicit content tag"
+      },
+      {
+        "id": 903,
+        "title": "Chapter One: Glass Garden",
+        "mediaType": "story",
+        "creator": "Elena Voss",
+        "submittedAt": "2026-07-10T22:41:00Z",
+        "flagReason": "New creator review"
+      },
+      {
+        "id": 904,
+        "title": "Chromatic Bloom",
+        "mediaType": "art",
+        "creator": "M. Torres",
+        "submittedAt": "2026-07-10T18:15:00Z",
+        "flagReason": "Community report"
+      }
+    ],
+    "recentActivity": [
+      { "id": 1, "action": "Work approved", "target": "Sonic Architecture", "time": "2h ago" },
+      { "id": 2, "action": "Creator verified", "target": "Luna Park", "time": "4h ago" },
+      { "id": 3, "action": "Payout processed", "target": "$1,240 batch", "time": "6h ago" }
+    ]
+  }
+}
