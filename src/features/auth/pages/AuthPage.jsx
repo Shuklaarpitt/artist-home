@@ -20,7 +20,7 @@ export default function AuthPage({ onLogin }) {
     setSuccess(''); // Clear any previous success messages
     
     try {
-      const endpoint = isLogin ? '/auth/login' : '/auth/register';
+      const endpoint = isLogin ? '/auth.php?action=login' : '/auth.php?action=register';
       
       // Use the apiClient so it automatically points to your live server
       const data = await apiClient.post(endpoint, formData);
