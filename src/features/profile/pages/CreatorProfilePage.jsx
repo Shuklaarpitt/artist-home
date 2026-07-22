@@ -12,14 +12,35 @@ export default function CreatorProfilePage() {
   const [works, setWorks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-  const [viewImage, setViewImage] = useState(false); // Controls the Lightbox
+  const [viewImage, setViewImage] = useState(false);
 
   useEffect(() => {
     const fetchPublicProfile = async () => {
       try {
         const response = await apiClient.get(`/creator?id=${id}`);
         setProfileData(response.profile);
-        setWorks(response.works || []);
+        
+        // OPTIMIZATION: Match Home Feed Logic
+        const rawWorks = response.works || [];
+        const optimizedWorks = rawWorks.map(item => {
+          // Default to media_path
+          let finalImageUrl = item.media_path;
+
+          // 1. Cloudinary video thumbnail hack
+          if (item.mediaType?.includes('video') && finalImageUrl?.includes('cloudinary.com')) {
+            finalImageUrl = finalImageUrl.replace(/\.(mp4|webm|ogg)$/i, '.jpg');
+          }
+          
+          // 2. Override with explicit cover image if it exists (Podcasts/Stories)
+          if (item.cover_image_path) {
+            finalImageUrl = item.cover_image_path;
+          }
+
+          // Return the item with a unified imageUrl property for the BentoCard
+          return { ...item, imageUrl: finalImageUrl };
+        });
+
+        setWorks(optimizedWorks);
       } catch (err) {
         setError(err.response?.data?.error || "Could not load creator profile.");
       } finally {
@@ -34,10 +55,7 @@ export default function CreatorProfilePage() {
     if (!url) return null;
     if (url.startsWith('http')) return url;
     
-    // Grab the base URL from env and strip out '/api' to point at the root backend directory
     const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'https://3-109-122-187.nip.io/backend';
-    
-    // Prevent double slashes if the database string already starts with a slash
     const cleanUrl = url.startsWith('/') ? url.slice(1) : url;
     return `${baseUrl}/${cleanUrl}`;
   };
