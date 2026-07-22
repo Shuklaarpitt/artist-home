@@ -29,6 +29,19 @@ export default function CreatorProfilePage() {
     if (id) fetchPublicProfile();
   }, [id]);
 
+  // HELPER: Formats relative image paths into absolute AWS URLs
+  const formatImageUrl = (url) => {
+    if (!url) return null;
+    if (url.startsWith('http')) return url;
+    
+    // Grab the base URL from env and strip out '/api' to point at the root backend directory
+    const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'https://3-109-122-187.nip.io/backend';
+    
+    // Prevent double slashes if the database string already starts with a slash
+    const cleanUrl = url.startsWith('/') ? url.slice(1) : url;
+    return `${baseUrl}/${cleanUrl}`;
+  };
+
   if (isLoading) return <div className="p-12 text-center text-slate-500 dark:text-slate-400 font-bold animate-pulse">Loading creator profile...</div>;
   if (error) return <div className="p-12 text-center text-rose-500 font-bold">{error}</div>;
   if (!profileData) return null;
@@ -48,7 +61,7 @@ export default function CreatorProfilePage() {
           className={`w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-xl shrink-0 overflow-hidden transition-all ${profileData.profile_image ? 'cursor-pointer hover:opacity-90' : ''}`}
         >
           {profileData.profile_image ? (
-            <img src={profileData.profile_image} alt={profileData.name} className="w-full h-full object-cover" />
+            <img src={formatImageUrl(profileData.profile_image)} alt={profileData.name} className="w-full h-full object-cover" />
           ) : (
             <span className="text-5xl md:text-6xl font-black text-white">{profileData.name?.charAt(0)?.toUpperCase()}</span>
           )}
@@ -100,7 +113,7 @@ export default function CreatorProfilePage() {
                 id={work.id}
                 title={work.title} 
                 description={work.description}
-                imageUrl={work.imageUrl} 
+                imageUrl={formatImageUrl(work.imageUrl)} 
                 mediaType={work.mediaType}
                 creator={profileData.name}
                 showDescription={false}
@@ -121,7 +134,7 @@ export default function CreatorProfilePage() {
               <X size={28} />
             </button>
             <img 
-              src={profileData.profile_image} 
+              src={formatImageUrl(profileData.profile_image)} 
               alt="Profile Enlarged" 
               className="w-full aspect-square object-cover rounded-[3rem] shadow-2xl border border-white/20" 
               onClick={(e) => e.stopPropagation()} 
