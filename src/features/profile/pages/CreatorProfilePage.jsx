@@ -125,6 +125,9 @@ export default function CreatorProfilePage() {
       ) : (
         <BentoGrid>
           {works.map((work) => {
+            // Fallback check just in case the backend IF statement misses something
+            const isSeries = work.item_type === 'series' || work.mediaType?.startsWith('series');
+            
             return (
               <BentoCard 
                 key={work.id} 
@@ -134,10 +137,12 @@ export default function CreatorProfilePage() {
                 imageUrl={formatImageUrl(work.imageUrl)} 
                 mediaType={work.mediaType}
                 creator={profileData.name}
+                itemType={isSeries ? 'series' : 'content'}
                 showDescription={false}
                 showAvatar={false}
                 showActions={false}
-                onClick={(id) => navigate(`/content/${id}`)}
+                // Dynamically route to /series or /content based on the data type
+                onClick={(id) => navigate(isSeries ? `/series/${id}` : `/content/${id}`)}
               />
             );
           })}
