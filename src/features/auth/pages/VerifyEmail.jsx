@@ -21,6 +21,30 @@ export default function VerifyEmail() {
     hasFired.current = true;
 
     apiClient.post('/verify.php', { token })
+      .then(res => {
+        // Axios automatically parses the response into res.data
+        const data = res.data; 
+        
+        if (data.error) {
+          setStatus('error');
+          setMessage(data.error);
+        } else {
+          setStatus('success');
+          setMessage('Your email has been verified successfully.');
+        }
+      })
+      .catch(err => {
+        // Extract the actual error message from the backend if it exists
+        const backendError = err.response?.data?.error;
+        setStatus('error');
+        setMessage(backendError || 'A network error occurred. Is your backend running?');
+      });
+  }, [token]);
+
+    if (hasFired.current) return;
+    hasFired.current = true;
+
+    apiClient.post('/verify.php', { token })
       .then(res => res.json())
       .then(data => {
         if (data.error) {
