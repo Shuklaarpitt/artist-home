@@ -22,10 +22,10 @@ export default function VerifyEmail() {
 
     apiClient.post('/verify.php', { token })
       .then(res => {
-        // Axios automatically parses the response into res.data
+        // Axios automatically parses the JSON response into res.data
         const data = res.data; 
         
-        if (data.error) {
+        if (data?.error) {
           setStatus('error');
           setMessage(data.error);
         } else {
@@ -38,26 +38,6 @@ export default function VerifyEmail() {
         const backendError = err.response?.data?.error;
         setStatus('error');
         setMessage(backendError || 'A network error occurred. Is your backend running?');
-      });
-  }, [token]);
-
-    if (hasFired.current) return;
-    hasFired.current = true;
-
-    apiClient.post('/verify.php', { token })
-      .then(res => res.json())
-      .then(data => {
-        if (data.error) {
-          setStatus('error');
-          setMessage(data.error);
-        } else {
-          setStatus('success');
-          setMessage('Your email has been verified successfully.');
-        }
-      })
-      .catch(() => {
-        setStatus('error');
-        setMessage('A network error occurred. Is your backend running?');
       });
   }, [token]);
 
