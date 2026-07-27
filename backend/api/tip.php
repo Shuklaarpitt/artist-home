@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = json_decode(file_get_contents("php://input"), true);
     $content_id = $data['content_id'] ?? null;
     $receiver_id = $data['receiver_id'] ?? null;
-    $amount = 100; 
+    $amount = 100;
 
     if (!$content_id || !$receiver_id) {
         http_response_code(400);

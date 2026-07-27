@@ -16,7 +16,6 @@ if ($creator_id === 0) {
 }
 
 try {
-    // UPDATED: Now selecting profile_image
     $profileStmt = $conn->prepare("SELECT id, name, bio, instagram, twitter, profile_image FROM users WHERE id = :id");
     $profileStmt->execute(['id' => $creator_id]);
     $profile = $profileStmt->fetch(PDO::FETCH_ASSOC);

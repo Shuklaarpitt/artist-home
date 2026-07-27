@@ -16,7 +16,6 @@ if (!empty($authHeader)) {
     }
 }
 
-// --- GET REQUEST: Fetch all comments for a post ---
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $content_id = $_GET['content_id'] ?? null;
 
@@ -46,7 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     exit();
 }
 
-// --- POST REQUEST: Add a new comment ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$user_id) {
         http_response_code(401);

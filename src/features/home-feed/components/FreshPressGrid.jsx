@@ -21,13 +21,10 @@ export default function FreshPressGrid() {
       try {
         const response = await feedService.getFreshPress();
         const rawData = Array.isArray(response) ? response : [];
-        
-        // OPTIMIZATION: Convert Video URLs and map Podcast Covers
         const optimizedFeed = rawData.map(item => {
           if (item.mediaType?.includes('video') && item.imageUrl?.includes('cloudinary.com')) {
             return { ...item, imageUrl: item.imageUrl.replace(/\.(mp4|webm|ogg)$/i, '.jpg') };
           }
-          // NEW: If it is a podcast and has a cover image, pass the cover to BentoCard
           if (item.mediaType === 'podcast' && item.cover_image_path) {
             return { ...item, imageUrl: item.cover_image_path };
           }

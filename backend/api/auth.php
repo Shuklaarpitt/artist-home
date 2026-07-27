@@ -16,7 +16,6 @@ if (!$data) {
 $path = str_replace('/api', '', parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 $isLogin = ($path === '/auth/login');
 
-// Extract and sanitize input variables with null-coalescing to prevent PHP warnings
 $rawEmail = $data->email ?? '';
 $password = $data->password ?? '';
 $email = filter_var(trim($rawEmail), FILTER_VALIDATE_EMAIL);
@@ -27,8 +26,7 @@ if (!$email || empty($password)) {
     exit();
 }
 
-// Read admin email from environment variable rather than hardcoding strings
-$adminEmail = $_ENV['ADMIN_EMAIL'] ?? 'shuklaarpit383@zohomail.in';
+$adminEmail = $_ENV['ADMIN_EMAIL'] ?? null;
 $assignedRole = ($email === $adminEmail) ? 'admin' : 'creator';
 
 try {

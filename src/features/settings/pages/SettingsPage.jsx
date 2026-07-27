@@ -120,7 +120,6 @@ export default function SettingsPage() {
     setIsExporting(true);
     try {
       const token = localStorage.getItem('artist_auth_token');
-      // Replace localhost with your live URL if deploying
       const response = await fetch('http://localhost:8080/api/export.php', {
         method: 'GET',
         headers: {
@@ -132,11 +131,8 @@ export default function SettingsPage() {
         throw new Error("Failed to compile data from the server.");
       }
 
-      // Convert the response to a file blob
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
-
-      // Create a hidden link and click it to trigger the download
       const link = document.createElement('a');
       link.href = url;
       link.download = `artist_home_export_${new Date().toISOString().split('T')[0]}.json`;

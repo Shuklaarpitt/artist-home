@@ -11,7 +11,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 
     try {
-        // We use AS to translate your database columns into the exact keys React expects
         $stmt = $conn->prepare("
             SELECT c.*, 
                    c.creator_id AS user_id, 

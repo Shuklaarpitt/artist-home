@@ -125,7 +125,6 @@ export default function CreatorProfilePage() {
       ) : (
         <BentoGrid>
           {works.map((work) => {
-            // Fallback check just in case the backend IF statement misses something
             const isSeries = work.item_type === 'series' || work.mediaType?.startsWith('series');
             
             return (
@@ -141,7 +140,6 @@ export default function CreatorProfilePage() {
                 showDescription={false}
                 showAvatar={false}
                 showActions={false}
-                // Dynamically route to /series or /content based on the data type
                 onClick={(id) => navigate(isSeries ? `/series/${id}` : `/content/${id}`)}
               />
             );

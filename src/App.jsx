@@ -77,12 +77,10 @@ export default function App() {
   }
 
   // --- THE GATEKEEPER BYPASS ---
-  // Look at the raw URL before React Router kicks in
   const isVerifyRoute = window.location.pathname.startsWith('/verify');
 
   // If the user is NOT authenticated...
   if (!isAuthenticated) {
-    // ...and they ARE trying to verify their email, render an isolated public route
     if (isVerifyRoute) {
       return (
         <Router>
@@ -93,7 +91,6 @@ export default function App() {
       );
     }
 
-    // ...otherwise, block them and show the login page
     return (
       <div className="font-sans">
         <AuthPage onLogin={handleLogin} />

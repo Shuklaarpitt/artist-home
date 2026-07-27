@@ -4,7 +4,7 @@ import { apiClient } from '../../../lib/api/client';
 
 export default function VerifyEmail() {
   const [searchParams] = useSearchParams();
-  const [status, setStatus] = useState('loading'); // 'loading', 'success', or 'error'
+  const [status, setStatus] = useState('loading');
   const [message, setMessage] = useState('Verifying your studio access...');
   
   const token = searchParams.get('token');
@@ -34,7 +34,6 @@ export default function VerifyEmail() {
         }
       })
       .catch(err => {
-        // Extract the actual error message from the backend if it exists
         const backendError = err.response?.data?.error;
         setStatus('error');
         setMessage(backendError || 'A network error occurred. Is your backend running?');

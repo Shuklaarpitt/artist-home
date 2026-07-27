@@ -14,8 +14,8 @@ export default function UploadPage() {
   const [videoDestination, setVideoDestination] = useState('art');
 
   // --- STORY ENGINE STATES ---
-  const [storyMode, setStoryMode] = useState('standalone'); // 'standalone', 'new_series', 'new_chapter'
-  const [subType, setSubType] = useState('short_story'); // 'novel', 'manga', 'poem', 'short_story'
+  const [storyMode, setStoryMode] = useState('standalone');
+  const [subType, setSubType] = useState('short_story');
   const [seriesList, setSeriesList] = useState([]);
   const [selectedSeries, setSelectedSeries] = useState('');
   const [chapterNumber, setChapterNumber] = useState('');
@@ -108,7 +108,6 @@ export default function UploadPage() {
         tags: 'new',
         file,
         coverFile,
-        // Story Engine Data
         storyMode: mediaType === 'story' ? storyMode : undefined,
         seriesId: mediaType === 'story' && storyMode === 'new_chapter' ? selectedSeries : undefined,
         chapterNumber: mediaType === 'story' && storyMode === 'new_chapter' ? chapterNumber : undefined,
@@ -128,7 +127,6 @@ export default function UploadPage() {
     }
   };
 
-  // Determine dynamic accepted file types and UI text
   let acceptTypes = '*';
   let fileLabel = 'Main File';
   let fileLimitText = '';

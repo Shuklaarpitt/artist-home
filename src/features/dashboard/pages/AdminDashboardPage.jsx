@@ -4,7 +4,7 @@ import {
   Users, Activity, DollarSign, Ban, Shield 
 } from 'lucide-react';
 import { apiClient } from '../../../lib/api/client';
-import TipDashboardPage from './TipDashboardPage'; // Reusing your financial ledger
+import TipDashboardPage from './TipDashboardPage';
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('moderation');
@@ -43,15 +43,11 @@ export default function AdminDashboard() {
     try {
       await apiClient.post('/admin.php?action=moderate', { id, action });
       
-      // UI Update 1: Remove the specific report from the queue list
       setQueue(prevQueue => prevQueue.filter(item => item.report_id !== id));
       
-      // UI Update 2: Instantly update the stat cards
       setStats(prevStats => ({
         ...prevStats,
-        // Always reduce pending reports by 1
         reports: Math.max(0, prevStats.reports - 1), 
-        // If we deleted the content, reduce live assets by 1 as well
         content: action === 'delete' ? Math.max(0, prevStats.content - 1) : prevStats.content
       }));
 
@@ -64,7 +60,6 @@ export default function AdminDashboard() {
   const handleUserAction = async (id, action) => {
     try {
       await apiClient.post('/admin.php?action=user-action', { id, action });
-      // UI Update: Toggle the user's status dot instantly
       setUsers(users.map(u => {
         if (u.id === id) {
           if (action === 'suspend') return { ...u, status: 'suspended' };

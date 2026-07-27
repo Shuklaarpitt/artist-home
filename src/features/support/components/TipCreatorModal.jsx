@@ -10,7 +10,6 @@ export default function TipCreatorModal({ isOpen, onClose, creatorName }) {
 
   const handleTip = () => {
     setIsSubmitting(true);
-    // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);

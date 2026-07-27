@@ -19,7 +19,6 @@ if (empty($authHeader)) {
 $tokenParts = explode(' ', $authHeader);
 $token = $tokenParts[1] ?? '';
 
-// THE FIX: Use the verify_jwt function instead of raw base64 decoding
 $userData = verify_jwt($token);
 
 if (!$userData || !isset($userData['id'])) {

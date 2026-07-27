@@ -211,10 +211,8 @@ export default function ContentPage() {
 
   // UPDATED MEDIA RENDERER
   const renderMedia = () => {
-    // Check if it's a standalone story or a new chapter format (Manga, Novel, etc.)
     const isPdf = post.mediaType === 'story' || post.mediaType.includes('-chapter');
     
-    // Check if it's any type of video (art, podcast, or legacy video)
     const isVideo = post.mediaType.includes('video');
 
     if (isPdf) {

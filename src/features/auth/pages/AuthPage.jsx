@@ -17,12 +17,11 @@ export default function AuthPage({ onLogin }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    setSuccess(''); // Clear any previous success messages
+    setSuccess('');
     
     try {
       const endpoint = isLogin ? '/auth.php?action=login' : '/auth.php?action=register';
       
-      // Use the apiClient so it automatically points to your live server
       const data = await apiClient.post(endpoint, formData);
 
       if (data.error) {
@@ -33,7 +32,7 @@ export default function AuthPage({ onLogin }) {
       if (!isLogin) {
         // --- REGISTRATION SUCCESS ---
         setSuccess('Studio created successfully! Check your inbox to verify your email.');
-        setIsLogin(true); // Flip them back to the login view so they are ready
+        setIsLogin(true);
       } else {
         // --- LOGIN SUCCESS ---
         localStorage.setItem('artist_auth_token', data.token);
@@ -45,7 +44,6 @@ export default function AuthPage({ onLogin }) {
       }
     } catch (err) {
       console.error(err);
-      // Safely catch backend error messages
       setError(err.response?.data?.error || 'A network error occurred.');
     }
   };
